@@ -414,5 +414,27 @@
   <button id="toTop" aria-label="Retour en haut">↑</button>
 
   <script src="script.js"></script>
+
+  <!-- Zoom des photos de projets : clic = plein écran, clic ou Échap = fermer -->
+  <div id="lightbox" class="lightbox" hidden><img alt=""></div>
+  <script>
+    (function () {
+      var box = document.getElementById('lightbox');
+      var big = box.querySelector('img');
+      function close() { box.hidden = true; big.removeAttribute('src'); document.body.style.overflow = ''; }
+      document.querySelectorAll('.project-figs a').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          var img = a.querySelector('img');
+          big.src = a.getAttribute('href');
+          big.alt = img ? img.alt : '';
+          box.hidden = false;
+          document.body.style.overflow = 'hidden';
+        });
+      });
+      box.addEventListener('click', close);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    })();
+  </script>
 </body>
 </html>
