@@ -273,6 +273,88 @@
           </article>
 
         </div>
+
+        <!-- ---------- Communication série sur STM32 : UART, SPI, I2C ---------- -->
+        <h3 class="subhead" data-fr="Communication série sur STM32 (UART, SPI, I2C)" data-en="Serial communication on STM32 (UART, SPI, I2C)">Communication série sur STM32 (UART, SPI, I2C)</h3>
+
+        <div class="projects-grid">
+
+          <!-- UART -->
+          <article class="card project">
+            <h3>UART : STM32 vers Arduino</h3>
+            <p>
+              Émission d'un message texte depuis l'USART1 de la NUCLEO-F446RE (driver écrit
+              à partir des registres, sans HAL), reçu et affiché sur un Arduino. Adaptateur
+              de niveau 3,3 V / 5 V entre les deux cartes.
+            </p>
+            <div class="project-figs">
+              <figure>
+                <img src="images/uart_montage.jpg" alt="Montage UART : NUCLEO-F446RE, adaptateur de niveau et Arduino" loading="lazy">
+                <figcaption>Montage : NUCLEO-F446RE, adaptateur de niveau, Arduino</figcaption>
+              </figure>
+              <figure>
+                <img src="images/uart_pulseview.png" alt="Trame UART décodée sous PulseView" loading="lazy">
+                <figcaption>Trame UART décodée sous PulseView (115200 bauds, 8N1)</figcaption>
+              </figure>
+            </div>
+            <ul class="status">
+              <li><strong>Vérifié :</strong> message reçu côté Arduino et trame décodée à l'analyseur logique.</li>
+            </ul>
+            <div class="tags"><span>C</span><span>USART</span><span>115200 bauds</span><span>Arduino</span><span>PulseView</span></div>
+            <a href="https://github.com/DAHOUMOHAMMED/stm32-baremetal-drivers/blob/main/stm32f4xx_drivers/Src/010_usart_tx.c" target="_blank" rel="noopener">Code source →</a>
+          </article>
+
+          <!-- SPI -->
+          <article class="card project">
+            <h3>SPI : STM32 maître vers Arduino</h3>
+            <p>
+              SPI2 en mode maître (mode 0, 8 bits, MSB en premier, NSS géré par le matériel).
+              À l'appui sur un bouton, envoi d'un octet de longueur puis du message
+              « Hello World », reçu par un Arduino.
+            </p>
+            <div class="project-figs">
+              <figure>
+                <img src="images/spi_montage.jpg" alt="Montage SPI : NUCLEO-F446RE, adaptateur de niveau et Arduino" loading="lazy">
+                <figcaption>Montage : NUCLEO-F446RE, adaptateur de niveau, Arduino</figcaption>
+              </figure>
+              <figure>
+                <img src="images/spi_pulseview.png" alt="Trame SPI décodée sous PulseView" loading="lazy">
+                <figcaption>Trame SPI décodée sous PulseView : 0B (longueur) puis 48 65 6C 6C 6F 20 57 6F 72 6C 64</figcaption>
+              </figure>
+            </div>
+            <ul class="status">
+              <li><strong>Vérifié :</strong> message reçu côté Arduino et 12 octets décodés à l'analyseur logique, avec NSS qui encadre la transmission.</li>
+            </ul>
+            <div class="tags"><span>C</span><span>SPI</span><span>NSS matériel</span><span>Arduino</span><span>PulseView</span></div>
+            <a href="https://github.com/DAHOUMOHAMMED/stm32-baremetal-drivers/blob/main/stm32f4xx_drivers/Src/005_spi_tx_testing.c" target="_blank" rel="noopener">Code source →</a>
+          </article>
+
+          <!-- I2C -->
+          <article class="card project">
+            <h3>I2C : STM32 maître vers Arduino</h3>
+            <p>
+              I2C1 en mode maître (mode standard, 100 kHz, broches en drain ouvert avec
+              pull-up) vers un Arduino esclave. Driver écrit à partir des registres, sans HAL.
+            </p>
+            <div class="project-figs">
+              <figure>
+                <img src="images/i2c_montage.jpg" alt="Montage I2C : NUCLEO-F446RE et Arduino esclave" loading="lazy">
+                <figcaption>Montage : NUCLEO-F446RE et Arduino esclave</figcaption>
+              </figure>
+              <figure>
+                <!-- TODO : remplace ce bloc par <img src="images/i2c_pulseview.png" alt="Trame I2C décodée sous PulseView" loading="lazy"> quand la capture est faite -->
+                <div class="placeholder small">Capture PulseView à venir</div>
+                <figcaption>Trame I2C sous PulseView : adresse, ACK et données (capture à venir)</figcaption>
+              </figure>
+            </div>
+            <ul class="status">
+              <li><strong>Vérifié :</strong> données reçues côté Arduino et trame décodée à l'analyseur logique.</li>
+            </ul>
+            <div class="tags"><span>C</span><span>I2C</span><span>Mode standard</span><span>Arduino</span><span>PulseView</span></div>
+            <a href="https://github.com/DAHOUMOHAMMED/stm32-baremetal-drivers/blob/main/stm32f4xx_drivers/Src/008i2c_master_tx_testing.c" target="_blank" rel="noopener">Code source →</a>
+          </article>
+
+        </div>
       </div>
     </section>
 
