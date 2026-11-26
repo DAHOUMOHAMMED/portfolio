@@ -229,3 +229,13 @@ img { max-width: 100%; border-radius: var(--radius); display: block; }
 }
 .dom-icon { font-size: 1.5rem; }
 .domains p { margin: 2px 0 0; font-size: .9rem; color: var(--muted); }
+/* Photos des projets série : montage + trame PulseView côte à côte */
+.project-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.project-figs figure { margin: 0; }
+.project-figs img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  border: 1px solid var(--border); border-radius: 12px;
+}
+.project-figs .placeholder.small { min-height: 0; aspect-ratio: 4 / 3; margin-bottom: 0; border-radius: 12px; font-size: .85rem; }
+.project-figs figcaption { margin-top: 6px; font-size: .78rem; line-height: 1.4; color: var(--muted); }
+@media (max-width: 560px) { .project-figs { grid-template-columns: 1fr; } }
