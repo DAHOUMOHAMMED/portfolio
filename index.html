@@ -258,10 +258,36 @@
           </article>
 
           <article class="card project">
-             <img src="images/Station_meteo.JPG" alt="Station_meteo">
-            <h3>Station météo STM32</h3>
-            <p>Acquisition et affichage en temps réel de mesures avec un capteur DHT22, en langage C.</p>
-            <div class="tags"><span>C</span><span>STM32</span><span>DHT22</span></div>
+            <img src="images/aspirateur_montage.jpeg" alt="Montage réel du simulateur d'aspirateur sur NUCLEO-F446RE">
+            <h3>Simulateur de firmware d'aspirateur sans fil (STM32)</h3>
+            <p>
+              Firmware en C sur NUCLEO-F446RE (HAL) qui simule le logiciel d'un aspirateur
+              balai sans fil : surveillance de la batterie, commande du moteur en PWM,
+              machine à états et protection contre la surintensité. Interface PC en C#
+              pour visualiser les données en temps réel.
+            </p>
+            <div class="project-figs">
+              <figure>
+                <a href="images/aspimonitor.png" target="_blank" rel="noopener" title="Agrandir"><img src="images/aspimonitor.png" alt="Interface PC AspiMonitor en C#" loading="lazy"></a>
+                <figcaption>Interface PC en C# : état, batterie, courant, aspirateur animé</figcaption>
+              </figure>
+              <figure>
+                <a href="images/schema_cablage.png" target="_blank" rel="noopener" title="Agrandir"><img src="images/schema_cablage.png" alt="Schéma de câblage du simulateur sur NUCLEO-F446RE" loading="lazy"></a>
+                <figcaption>Schéma de câblage : potentiomètres, boutons, LEDs, liaison PC</figcaption>
+              </figure>
+            </div>
+            <ul class="status">
+              <li><strong>Architecture :</strong> tick de 10 ms par timer (TIM6), boucle non bloquante « mesurer → décider → afficher », modules séparés (batterie, courant, moteur, application).</li>
+              <li><strong>Batterie :</strong> mesure ADC, moyenne glissante, seuils avec hystérésis et temporisation (alerte et coupure).</li>
+              <li><strong>Moteur :</strong> PWM 20 kHz (TIM3), rampe de démarrage, modes Éco / Max / puissance réduite.</li>
+              <li><strong>Sécurité :</strong> surintensité détectée en 50 ms → coupure immédiate et état de défaut.</li>
+              <li><strong>Vérifié :</strong> scénarios testés sur carte ; PWM mesurée à l'analyseur logique (20 kHz, 60 %).</li>
+            </ul>
+            <div class="tags">
+              <span>C</span><span>STM32F446</span><span>HAL</span><span>ADC</span><span>Timers</span>
+              <span>PWM</span><span>Machine à états</span><span>UART</span><span>C#</span><span>PulseView</span>
+            </div>
+            <a href="https://github.com/DAHOUMOHAMMED/aspirateur-sans-fil-stm32" target="_blank" rel="noopener">Code source →</a>
           </article>
 
           <article class="card project">
