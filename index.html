@@ -7,7 +7,89 @@
   <meta name="description" content="Portfolio de Mohammed Dahou, ingénieur électronique et systèmes embarqués : firmware C, bancs de test, IoT industriel, bus CAN et Modbus.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
+
+  <!-- ===== Styles du carrousel et du zoom (ici pour éviter les problèmes de cache) ===== -->
+  <style>
+    /* Photos zoomables des cartes projets : restent en haut de la carte */
+    .project > a.zoom { display: block; margin-top: 0 !important; margin-bottom: 0; cursor: zoom-in; }
+    .project > a.zoom img { display: block; width: 100%; }
+
+    /* ---------- Carrousel des certificats ---------- */
+    .cert-intro { font-size: .9rem; opacity: .75; margin: 0 0 12px; }
+    #certSlider {
+      position: relative; overflow: hidden; width: 100%;
+      border-radius: 14px;
+      background: rgba(148,163,184,.08);
+      border: 1px solid rgba(148,163,184,.25);
+    }
+    #certSlider .cert-track {
+      display: flex !important; flex-wrap: nowrap; width: 100%;
+      transition: transform .6s cubic-bezier(.22,.61,.36,1);
+    }
+    #certSlider .cert-slide {
+      flex: 0 0 100% !important; min-width: 100%; max-width: 100%;
+      margin: 0; padding: 16px 16px 12px; box-sizing: border-box; text-align: center;
+    }
+    #certSlider .cert-slide a { display: block; cursor: zoom-in; margin: 0; }
+    #certSlider .cert-slide img {
+      display: block; width: 100%; height: 240px; object-fit: contain;
+      background: #fff; border-radius: 8px; margin: 0;
+      box-shadow: 0 6px 18px rgba(15,23,42,.12);
+      transition: transform .3s ease;
+    }
+    #certSlider .cert-slide a:hover img { transform: scale(1.03); }
+    #certSlider .cert-slide figcaption { margin-top: 10px; font-size: .88rem; font-weight: 600; }
+    #certSlider .cert-btn {
+      position: absolute; top: 44%; transform: translateY(-50%); z-index: 2;
+      width: 38px; height: 38px; padding: 0; border: none; border-radius: 50%;
+      background: rgba(255,255,255,.95); color: #0f172a;
+      box-shadow: 0 2px 10px rgba(0,0,0,.18);
+      font-size: 24px; line-height: 1; cursor: pointer;
+      opacity: 0; transition: opacity .3s;
+    }
+    #certSlider:hover .cert-btn { opacity: 1; }
+    @media (hover: none) { #certSlider .cert-btn { opacity: 1; } }
+    #certSlider .cert-prev { left: 10px; }
+    #certSlider .cert-next { right: 10px; }
+    #certSlider .cert-count {
+      position: absolute; top: 10px; right: 12px; z-index: 2;
+      padding: 2px 9px; border-radius: 999px;
+      background: rgba(15,23,42,.72); color: #fff;
+      font-family: 'JetBrains Mono', monospace; font-size: .75rem;
+    }
+    .cert-dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+    .cert-dots button {
+      width: 8px; height: 8px; padding: 0; border: none; border-radius: 50%;
+      background: rgba(148,163,184,.5); cursor: pointer;
+      transition: width .3s, background .3s;
+    }
+    .cert-dots button.active { width: 22px; border-radius: 4px; background: #14b8a6; }
+    .cert-others { margin-top: 12px; }
+
+    /* ---------- Zoom plein écran ---------- */
+    #lightbox {
+      position: fixed; inset: 0; z-index: 1000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px; background: rgba(2,6,23,.92);
+    }
+    #lightbox[hidden], #lightbox [hidden] { display: none !important; }
+    #lightbox img {
+      max-width: 90vw; max-height: 80vh; width: auto; height: auto;
+      border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.5); cursor: default;
+    }
+    #lightbox .lb-caption { margin-top: 14px; color: #e2e8f0; font-size: .95rem; text-align: center; }
+    #lightbox .lb-close, #lightbox .lb-prev, #lightbox .lb-next {
+      position: absolute; width: 46px; height: 46px; padding: 0;
+      border: none; border-radius: 50%;
+      background: rgba(255,255,255,.14); color: #fff;
+      font-size: 26px; line-height: 1; cursor: pointer; transition: background .2s;
+    }
+    #lightbox .lb-close:hover, #lightbox .lb-prev:hover, #lightbox .lb-next:hover { background: rgba(255,255,255,.3); }
+    #lightbox .lb-close { top: 16px; right: 16px; font-size: 20px; }
+    #lightbox .lb-prev  { left: 16px;  top: 50%; transform: translateY(-50%); }
+    #lightbox .lb-next  { right: 16px; top: 50%; transform: translateY(-50%); }
+  </style>
 </head>
 <body>
 
@@ -214,7 +296,7 @@
               <li><strong>2019</strong> · DUT Mécatronique industrielle, Oujda (Maroc)</li>
             </ul>
           </div>
-            <div class="card skill-group">
+          <div class="card skill-group">
             <h3>Certificats</h3>
             <p class="cert-intro">Formation continue : bare-metal STM32 et parcours Programming Advices. Cliquez sur un certificat pour l'agrandir.</p>
 
@@ -482,7 +564,7 @@
 
       /* 1. Création des diapositives et des points */
       certs.forEach(function (c, i) {
-        var url = encodeURI(c.src);              /* gère les espaces dans les noms */
+        var url = encodeURI(c.src);   /* gère les espaces dans les noms de fichiers */
         var fig = document.createElement('figure');
         fig.className = 'cert-slide';
         fig.innerHTML =
@@ -499,7 +581,7 @@
         dotsBox.appendChild(dot);
       });
 
-      /* 2. Affiche le certificat n° i (boucle après le dernier) */
+      /* 2. Affiche le certificat n° i (revient au début après le dernier) */
       function go(i) {
         index = (i + certs.length) % certs.length;
         track.style.transform = 'translateX(-' + (index * 100) + '%)';
@@ -518,11 +600,11 @@
       slider.querySelector('.cert-prev').addEventListener('click', function () { go(index - 1); restart(); });
       slider.querySelector('.cert-next').addEventListener('click', function () { go(index + 1); restart(); });
 
-      /* Pause au survol de la souris */
+      /* Pause quand la souris est sur le carrousel */
       slider.addEventListener('mouseenter', function () { clearInterval(timer); });
       slider.addEventListener('mouseleave', restart);
 
-      /* Glisser du doigt (téléphone) */
+      /* Glisser du doigt sur téléphone */
       var startX = 0;
       slider.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
       slider.addEventListener('touchend', function (e) {
@@ -563,8 +645,7 @@
         cap.textContent = img ? img.alt : '';
       }
 
-      /* Ouvre le zoom. Si le lien a un data-group (les certificats),
-         on peut naviguer dans tout le groupe avec les flèches. */
+      /* Ouvre le zoom ; les certificats (data-group) se parcourent avec les flèches */
       function open(a) {
         var g = a.getAttribute('data-group');
         group = g ? Array.prototype.slice.call(document.querySelectorAll('a[data-group="' + g + '"]')) : [a];
@@ -580,8 +661,7 @@
         document.body.style.overflow = '';
       }
 
-      /* Un seul écouteur pour toute la page : marche aussi pour les liens
-         créés plus tard par le carrousel */
+      /* Un seul écouteur pour toute la page (délégation d'événements) */
       document.addEventListener('click', function (e) {
         var a = e.target.closest('.project-figs a, a.zoom');
         if (!a) return;
@@ -595,7 +675,7 @@
       /* Clic sur le fond ou sur ✕ = fermer ; clic sur l'image = rien */
       box.addEventListener('click', function (e) { if (e.target !== big) close(); });
 
-      /* Clavier : Échap = fermer, ← → = naviguer */
+      /* Clavier : Échap = fermer, flèches = naviguer */
       document.addEventListener('keydown', function (e) {
         if (box.hidden) return;
         if (e.key === 'Escape')     close();
@@ -606,4 +686,3 @@
   </script>
 </body>
 </html>
-
