@@ -214,13 +214,23 @@
               <li><strong>2019</strong> · DUT Mécatronique industrielle, Oujda (Maroc)</li>
             </ul>
           </div>
-          <div class="card skill-group">
+            <div class="card skill-group">
             <h3>Certificats</h3>
-            <ul>
+            <p class="cert-intro">Formation continue : bare-metal STM32 et parcours Programming Advices. Cliquez sur un certificat pour l'agrandir.</p>
+
+            <!-- Carrousel : les certificats sont créés par le script en bas de page -->
+            <div class="cert-slider" id="certSlider">
+              <div class="cert-track"></div>
+              <button class="cert-btn cert-prev" type="button" aria-label="Certificat précédent">‹</button>
+              <button class="cert-btn cert-next" type="button" aria-label="Certificat suivant">›</button>
+              <span class="cert-count"></span>
+            </div>
+            <div class="cert-dots"></div>
+
+            <ul class="cert-others">
               <li>Habilitation électrique BE (CVCELEC)</li>
               <li>Udemy : Systèmes embarqués, électronique et firmware (C++)</li>
               <li>Udemy : LoRa et LoRaWAN pour l'Internet des Objets</li>
-              <li>Parcours Programming Advices : C++, algorithmique, structures de données, POO</li>
             </ul>
           </div>
         </div>
@@ -237,7 +247,7 @@
 
           <article class="card project">
             <!-- Quand tu as la photo : <img src="images/nucleo.jpg" alt="NUCLEO-F446RE avec LED externe et bouton poussoir"> -->
-            <img src="images/MCU1.JPG" alt="Drivers bare-metal STM32F446RE (GPIO, EXTI, SPI, I2C, USART)">
+            <a class="zoom" href="images/MCU1.JPG" title="Agrandir"><img src="images/MCU1.JPG" alt="Drivers bare-metal STM32F446RE (GPIO, EXTI, SPI, I2C, USART)"></a>
             <h3>Drivers bare-metal STM32F446RE (GPIO, EXTI, SPI, I2C, USART)</h3>
             <p>
               Projet personnel d'apprentissage : écriture en C de drivers de périphériques
@@ -291,7 +301,7 @@
           </article>
 
           <article class="card project">
-            <img src="images/montage.jpg" alt="Montage Arduino UNO et Mega2560 avec capteur HC-SR04">
+            <a class="zoom" href="images/montage.jpg" title="Agrandir"><img src="images/montage.jpg" alt="Montage Arduino UNO et Mega2560 avec capteur HC-SR04"></a>
             <h3>Chaîne de mesure de distance et liaison UART</h3>
             <p>Acquisition HC-SR04 sur Arduino UNO, transmission UART vers un Arduino Mega2560, avec un protocole de trame analysé par machine à états et validation des données.</p>
             <div class="tags"><span>Arduino UNO</span><span>Mega2560</span><span>HC-SR04</span><span>UART</span></div>
@@ -441,25 +451,157 @@
 
   <script src="script.js"></script>
 
-  <!-- Zoom des photos de projets : clic = plein écran, clic ou Échap = fermer -->
-  <div id="lightbox" class="lightbox" hidden><img alt=""></div>
+  <!-- ============ Carrousel des certificats ============ -->
   <script>
     (function () {
-      var box = document.getElementById('lightbox');
-      var big = box.querySelector('img');
-      function close() { box.hidden = true; big.removeAttribute('src'); document.body.style.overflow = ''; }
-        document.querySelectorAll('.project-figs a, a.zoom').forEach(function (a) {
-        a.addEventListener('click', function (e) {
-          e.preventDefault();
-          var img = a.querySelector('img');
-          big.src = a.getAttribute('href');
-          big.alt = img ? img.alt : '';
-          box.hidden = false;
-          document.body.style.overflow = 'hidden';
-        });
+      /* Ordre d'affichage : modifie les titres ici */
+      var certs = [
+        { src: 'images/certificats/MCU1_Certificat.jpg',                        titre: 'Bare-metal STM32 – MCU1' },
+        { src: 'images/certificats/Microcontroller Embedded C Programming.jpg', titre: 'Microcontroller Embedded C Programming' },
+        { src: 'images/certificats/Course1_page-0001.jpg',  titre: 'Programming Advices – Cours 1' },
+        { src: 'images/certificats/Course2_page-0001.jpg',  titre: 'Programming Advices – Cours 2' },
+        { src: 'images/certificats/Course3_page-0001.jpg',  titre: 'Programming Advices – Cours 3' },
+        { src: 'images/certificats/Course4_page-0001.jpg',  titre: 'Programming Advices – Cours 4' },
+        { src: 'images/certificats/Course5_page-0001.jpg',  titre: 'Programming Advices – Cours 5' },
+        { src: 'images/certificats/Course6_page-0001.jpg',  titre: 'Programming Advices – Cours 6' },
+        { src: 'images/certificats/Course7_page-0001.jpg',  titre: 'Programming Advices – Cours 7' },
+        { src: 'images/certificats/Course8_page-0001.jpg',  titre: 'Programming Advices – Cours 8' },
+        { src: 'images/certificats/Course9_page-0001.jpg',  titre: 'Programming Advices – Cours 9' },
+        { src: 'images/certificats/Course10_page-0001.jpg', titre: 'Programming Advices – Cours 10' },
+        { src: 'images/certificats/Course11_page-0001.jpg', titre: 'Programming Advices – Cours 11' },
+        { src: 'images/certificats/Course12_page-0001.jpg', titre: 'Programming Advices – Cours 12' },
+        { src: 'images/certificats/Course13_page-0001.jpg', titre: 'Programming Advices – Cours 13' }
+      ];
+
+      var slider = document.getElementById('certSlider');
+      if (!slider) return;
+      var track   = slider.querySelector('.cert-track');
+      var count   = slider.querySelector('.cert-count');
+      var dotsBox = document.querySelector('.cert-dots');
+      var index = 0, timer;
+
+      /* 1. Création des diapositives et des points */
+      certs.forEach(function (c, i) {
+        var url = encodeURI(c.src);              /* gère les espaces dans les noms */
+        var fig = document.createElement('figure');
+        fig.className = 'cert-slide';
+        fig.innerHTML =
+          '<a class="zoom" data-group="certs" href="' + url + '" title="Cliquer pour agrandir">' +
+            '<img src="' + url + '" alt="' + c.titre + '">' +
+          '</a>' +
+          '<figcaption>' + c.titre + '</figcaption>';
+        track.appendChild(fig);
+
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', 'Certificat ' + (i + 1));
+        dot.addEventListener('click', function () { go(i); restart(); });
+        dotsBox.appendChild(dot);
       });
-      box.addEventListener('click', close);
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+      /* 2. Affiche le certificat n° i (boucle après le dernier) */
+      function go(i) {
+        index = (i + certs.length) % certs.length;
+        track.style.transform = 'translateX(-' + (index * 100) + '%)';
+        count.textContent = (index + 1) + ' / ' + certs.length;
+        dotsBox.querySelectorAll('button').forEach(function (d, k) {
+          d.classList.toggle('active', k === index);
+        });
+      }
+
+      /* 3. Défilement automatique toutes les 4 s */
+      function restart() {
+        clearInterval(timer);
+        timer = setInterval(function () { go(index + 1); }, 4000);
+      }
+
+      slider.querySelector('.cert-prev').addEventListener('click', function () { go(index - 1); restart(); });
+      slider.querySelector('.cert-next').addEventListener('click', function () { go(index + 1); restart(); });
+
+      /* Pause au survol de la souris */
+      slider.addEventListener('mouseenter', function () { clearInterval(timer); });
+      slider.addEventListener('mouseleave', restart);
+
+      /* Glisser du doigt (téléphone) */
+      var startX = 0;
+      slider.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+      slider.addEventListener('touchend', function (e) {
+        var dx = e.changedTouches[0].clientX - startX;
+        if (dx > 40)       { go(index - 1); restart(); }
+        else if (dx < -40) { go(index + 1); restart(); }
+      });
+
+      go(0);
+      restart();
+    })();
+  </script>
+
+  <!-- ============ Zoom plein écran (photos + certificats) ============ -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lb-close" type="button" aria-label="Fermer">✕</button>
+    <button class="lb-prev"  type="button" aria-label="Précédent">‹</button>
+    <img alt="">
+    <button class="lb-next"  type="button" aria-label="Suivant">›</button>
+    <p class="lb-caption"></p>
+  </div>
+  <script>
+    (function () {
+      var box  = document.getElementById('lightbox');
+      var big  = box.querySelector('img');
+      var cap  = box.querySelector('.lb-caption');
+      var prev = box.querySelector('.lb-prev');
+      var next = box.querySelector('.lb-next');
+      var group = [], pos = 0;
+
+      /* Affiche l'image n° i du groupe */
+      function show(i) {
+        pos = (i + group.length) % group.length;
+        var a = group[pos];
+        var img = a.querySelector('img');
+        big.src = a.getAttribute('href');
+        big.alt = img ? img.alt : '';
+        cap.textContent = img ? img.alt : '';
+      }
+
+      /* Ouvre le zoom. Si le lien a un data-group (les certificats),
+         on peut naviguer dans tout le groupe avec les flèches. */
+      function open(a) {
+        var g = a.getAttribute('data-group');
+        group = g ? Array.prototype.slice.call(document.querySelectorAll('a[data-group="' + g + '"]')) : [a];
+        show(group.indexOf(a));
+        prev.hidden = next.hidden = (group.length < 2);
+        box.hidden = false;
+        document.body.style.overflow = 'hidden';
+      }
+
+      function close() {
+        box.hidden = true;
+        big.removeAttribute('src');
+        document.body.style.overflow = '';
+      }
+
+      /* Un seul écouteur pour toute la page : marche aussi pour les liens
+         créés plus tard par le carrousel */
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest('.project-figs a, a.zoom');
+        if (!a) return;
+        e.preventDefault();
+        open(a);
+      });
+
+      prev.addEventListener('click', function (e) { e.stopPropagation(); show(pos - 1); });
+      next.addEventListener('click', function (e) { e.stopPropagation(); show(pos + 1); });
+
+      /* Clic sur le fond ou sur ✕ = fermer ; clic sur l'image = rien */
+      box.addEventListener('click', function (e) { if (e.target !== big) close(); });
+
+      /* Clavier : Échap = fermer, ← → = naviguer */
+      document.addEventListener('keydown', function (e) {
+        if (box.hidden) return;
+        if (e.key === 'Escape')     close();
+        if (e.key === 'ArrowLeft')  show(pos - 1);
+        if (e.key === 'ArrowRight') show(pos + 1);
+      });
     })();
   </script>
 </body>
