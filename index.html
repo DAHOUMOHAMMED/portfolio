@@ -258,7 +258,7 @@
           </article>
 
           <article class="card project">
-            <img src="images/aspirateur_montage.jpeg" alt="Montage réel du simulateur d'aspirateur sur NUCLEO-F446RE">
+            <a class="zoom" href="images/aspirateur_montage.jpeg" title="Agrandir"><img src="images/aspirateur_montage.jpeg" alt="Montage réel du simulateur d'aspirateur sur NUCLEO-F446RE"></a>
             <h3>Simulateur de firmware d'aspirateur sans fil (STM32)</h3>
             <p>
               Firmware en C sur NUCLEO-F446RE (HAL) qui simule le logiciel d'un aspirateur
@@ -448,7 +448,7 @@
       var box = document.getElementById('lightbox');
       var big = box.querySelector('img');
       function close() { box.hidden = true; big.removeAttribute('src'); document.body.style.overflow = ''; }
-      document.querySelectorAll('.project-figs a').forEach(function (a) {
+        document.querySelectorAll('.project-figs a, a.zoom').forEach(function (a) {
         a.addEventListener('click', function (e) {
           e.preventDefault();
           var img = a.querySelector('img');
